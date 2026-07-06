@@ -45,10 +45,48 @@ def flight_agent(state: TravelState):
         ],
         "llm_calls":state.get("llm_calls",0)+1
     }
+    
+CITY_TO_IATA = {
+    "dubai": "DXB", "mumbai": "BOM", "delhi": "DEL", "bangalore": "BLR",
+    "pune": "PNQ", "chennai": "MAA", "kolkata": "CCU", "hyderabad": "HYD",
+    "tokyo": "NRT", "paris": "CDG", "bangkok": "BKK", "rome": "FCO",
+    "london": "LHR", "new york": "JFK", "singapore": "SIN", "bali": "DPS",
+    "sydney": "SYD", "los angeles": "LAX", "san francisco": "SFO",
+    "hong kong": "HKG", "amsterdam": "AMS", "istanbul": "IST",
+    "doha": "DOH", "abu dhabi": "AUH", "goa": "GOI", "maldives": "MLE",
+    "phuket": "HKT", "santorini": "JTR", "thailand": "BKK",
+}
+
+def _extract_city_names(query: str):
+    """Find known city names mentioned in the raw query text.
+    Longer names are checked first so 'new york' matches before any
+    shorter overlapping substring would."""
+    q = query.lower()
+    found = []
+    for city in sorted(CITY_TO_IATA, key=len, reverse=True):
+        if city in q and city.title() not in found:
+            found.append(city.title())
+    return found
 
 def hotel_agent(state: TravelState):
     query=state["user_query"]
-    hotel_data=tavily_search(query)
+    cities = _extract_city_names(query)
+
+    if not cities:
+        # Nothing recognizable in the query -> be honest instead of
+        # running a generic, irrelevant search.
+        hotel_data = ""
+
+    else:
+        sections = []
+        for city in cities:
+            result = tavily_search(f"best hotels to stay in {city}")
+            if result and result.strip():
+                sections.append(f"### Hotels in {city}\n\n{result}")
+            else:
+                sections.append(f"### Hotels in {city}\n\nSorry, couldn't find any hotels for {city}.")
+        hotel_data = "\n\n---\n\n".join(sections)
+
     return {
         "hotel_results": hotel_data,
         "messages":[

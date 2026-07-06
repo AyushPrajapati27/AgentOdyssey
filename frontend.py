@@ -6,7 +6,7 @@ from main import app
 
 st.set_page_config(
     page_title="AgentOdyssey — Beach & Flight Planner",
-    page_icon="🏖️",
+    page_icon="",
     layout="wide"
 )
 
@@ -30,10 +30,10 @@ def is_missing(text: str) -> bool:
     return any(marker in t for marker in _NO_DATA_MARKERS)
 
 FALLBACK_MESSAGES = {
-    "flight_agent": "🛫 Sorry, we couldn't find any flights for this route. Try adjusting your dates or cities.",
-    "hotel_agent": "🏨 Sorry, we couldn't find any hotels for this destination. Try adjusting your dates or budget.",
-    "itinerary_agent": "🗺️ Sorry, we couldn't put together an itinerary from the available data.",
-    "final_agent": "🧾 Sorry, we couldn't generate a complete travel plan. Please refine your query and try again.",
+    "flight_agent": " Sorry, we couldn't find any flights for this route. Try adjusting your dates or cities.",
+    "hotel_agent": " Sorry, we couldn't find any hotels for this destination. Try adjusting your dates or budget.",
+    "itinerary_agent": " Sorry, we couldn't put together an itinerary from the available data.",
+    "final_agent": "Sorry, we couldn't generate a complete travel plan. Please refine your query and try again.",
 }
 
 def render_agent_body(node_name: str, text: str):
@@ -371,14 +371,14 @@ div[data-testid="stDownloadButton"] > button {
 # ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown("<div class='sidebar-brand'>Agent<span class='accent'>Odyssey</span></div>", unsafe_allow_html=True)
-    st.markdown("<div class='sidebar-tagline'>🌴 Sun, sand & smart planning 🌴</div>", unsafe_allow_html=True)
+    st.markdown("<div class='sidebar-tagline'> Sun, sand & smart planning </div>", unsafe_allow_html=True)
     st.markdown("---")
 
-    thread_id = st.text_input("👤 Traveller ID", value="ayush27",
+    thread_id = st.text_input("Traveller ID", value="ayush27",
                               help="Your session ID — keeps travel history across queries")
 
     st.markdown("<div class='sidebar-title'>Powered By</div>", unsafe_allow_html=True)
-    for tech in ["🔗 LangGraph", "🧠 Groq · LLaMA 3.3 70B", "🐘 PostgreSQL", "🔍 Tavily Search", "✈️ AviationStack"]:
+    for tech in ["LangGraph", "Groq · LLaMA 3.3 70B", "Tavily Search", "AviationStack"]:
         st.markdown(f"<div class='sidebar-chip'>{tech}</div>", unsafe_allow_html=True)
 
     st.markdown("<div class='sidebar-title'>Flight Path</div>", unsafe_allow_html=True)
@@ -392,11 +392,11 @@ st.markdown("""
          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&q=80"
          alt="tropical beach"/>
     <div class="hero-tint"></div>
-    <div class="hero-plane">✈️</div>
+    <div class="hero-plane"></div>
     <div class="hero-content">
-        <div class="hero-badge">🌊 Multi-Agent Beach Getaway Desk</div>
-        <div class="hero-title">Agent<span class="accent">Odyssey</span></div>
-        <div class="hero-sub">Four agents chart your course — Flights, Hotels, Itinerary and the Final Plan — so all you have to pack is sunscreen.</div>
+        <div class="hero-badge">Multi AI-Agents Beach Getaway Desk</div>
+        <div class="hero-title">AI Agents<span class="accent">Odyssey</span></div>
+        <div class="hero-sub">Four AI agents chart your course — Flights, Hotels, Itinerary and the Final Plan — so all you have to pack is sunscreen.</div>
     </div>
     <svg class="wave-divider" viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:70px;">
         <path fill="#fdf6e6" d="M0,32 C240,90 480,0 720,28 C960,56 1200,88 1440,40 L1440,90 L0,90 Z"></path>
@@ -406,11 +406,11 @@ st.markdown("""
 
 # ── Destination strip ──────────────────────────────────────────────────────────
 DESTINATIONS = [
-    ("🇲🇻 Maldives", "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=300&q=70"),
-    ("🇮🇩 Bali",     "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=300&q=70"),
-    ("🇹🇭 Phuket",   "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=300&q=70"),
-    ("🇬🇷 Santorini","https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=300&q=70"),
-    ("🇦🇪 Dubai",    "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=300&q=70"),
+    (" Maldives", "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=300&q=70"),
+    (" Bali",     "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=300&q=70"),
+    (" Phuket",   "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=300&q=70"),
+    (" Santorini","https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=300&q=70"),
+    (" Dubai",    "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=300&q=70"),
 ]
 
 cols = st.columns(5)
@@ -428,16 +428,16 @@ st.markdown("<br>", unsafe_allow_html=True)
 # ── Input: boarding pass ────────────────────────────────────────────────────────
 st.markdown("""
 <div class="ticket-card">
-    <div class="ticket-label"><span class="icon">🏖️</span> Boarding Pass — Describe Your Getaway</div>
+    <div class="ticket-label"><span class="icon"></span> Boarding Pass — Describe Your Getaway</div>
 </div>
 """, unsafe_allow_html=True)
 
 QUICK = [
-    ("🇦🇪 Dubai · 7d", "Plan a Dubai trip for 7 days"),
-    ("🇮🇩 Bali · 5d", "Plan a Bali beach trip for 5 days"),
-    ("🇲🇻 Maldives · 4d", "Plan a Maldives honeymoon trip for 4 days"),
-    ("🇮🇳 Goa · 3d", "Plan a Goa beach trip for 3 days"),
-    ("🇹🇭 Thailand · 10d", "Plan a Thailand backpacking trip for 10 days"),
+    ("Dubai · 7d", "Plan a Dubai trip for 7 days"),
+    ("Bali · 5d", "Plan a Bali beach trip for 5 days"),
+    ("Maldives · 4d", "Plan a Maldives honeymoon trip for 4 days"),
+    ("Goa · 3d", "Plan a Goa beach trip for 3 days"),
+    ("Thailand · 10d", "Plan a Thailand backpacking trip for 10 days"),
 ]
 qcols = st.columns(len(QUICK))
 quick_fill = ""
@@ -458,10 +458,10 @@ generate = st.button("Plan My Trip", use_container_width=True)
 
 # ── Agent pipeline ────────────────────────────────────────────────────────────
 AGENT_META = {
-    "flight_agent":    ("✈️", "Flight Agent", "01"),
-    "hotel_agent":     ("🏨", "Hotel Agent", "02"),
-    "itinerary_agent": ("🗓️", "Itinerary Agent", "03"),
-    "final_agent":     ("🧠", "Final Agent", "04"),
+    "flight_agent":    ("", "Flight Agent", "01"),
+    "hotel_agent":     ("", "Hotel Agent", "02"),
+    "itinerary_agent": ("", "Itinerary Agent", "03"),
+    "final_agent":     ("", "Final Agent", "04"),
 }
 
 if generate:
@@ -558,22 +558,22 @@ if generate:
 
 ---
 
-## ✈️ Flight Information
+##  Flight Information
 {flight_text}
 
 ---
 
-## 🏨 Hotel Information
+##  Hotel Information
 {hotel_text}
 
 ---
 
-## 🗓️ Itinerary
+##  Itinerary
 {itinerary_text}
 
 ---
 
-## 🧠 Final Travel Plan
+##  Final Travel Plan
 {final_text}
 
 ---
@@ -584,9 +584,9 @@ if generate:
 
         dl_col, info_col = st.columns([1, 3])
         with dl_col:
-            st.download_button("⬇️ Download Plan", data=file_content,
+            st.download_button(" Download Plan", data=file_content,
                                file_name=filename, mime="text/markdown",
                                use_container_width=True)
         with info_col:
-            st.markdown(f"<div class='tag-bar'>🏷️ Auto-saved → <code>travel_plans/{filename}</code></div>",
+            st.markdown(f"<div class='tag-bar'> Auto-saved → <code>travel_plans/{filename}</code></div>",
                         unsafe_allow_html=True)

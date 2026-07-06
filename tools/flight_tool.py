@@ -64,7 +64,7 @@ CITY_TO_IATA = {
     "london": "LHR", "new york": "JFK", "singapore": "SIN", "bali": "DPS",
     "dubai international": "DXB", "sydney": "SYD", "los angeles": "LAX",
     "san francisco": "SFO", "hong kong": "HKG", "amsterdam": "AMS",
-    "istanbul": "IST", "doha": "DOH", "abu dhabi": "AUH", "goa": "GOI",
+    "istanbul": "IST", "doha": "DOH", "abu dhabi": "AUH", "goa": "GOI", "kanpur":"KNU"
 }
  
  
